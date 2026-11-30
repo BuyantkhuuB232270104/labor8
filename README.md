@@ -21,7 +21,7 @@ himi-tseverlegee/
 │   └── static/         # index.html, app.js, style.css
 ├── tests/
 │   ├── test_workflow.py  # төлөвийн дүрмийн unit тест
-│   └── test_api.py       # бодит HTTP сервер дээрх TC01–TC24
+│   └── test_api.py       # бодит HTTP сервер дээрх TC01–TC26
 ├── docs/DEFINITION_OF_DONE.md
 ├── requirements.txt
 ├── pytest.ini
@@ -48,7 +48,7 @@ python -m src.app                  # http://127.0.0.1:8000
 python -m pytest -v
 ```
 
-42 тест: төлөвийн дүрмийн 18 unit тест + API/аюулгүй байдлын 24 тест (TC01–TC24).
+48 тест: төлөвийн дүрмийн 22 unit тест + API/аюулгүй байдлын 26 тест (TC01–TC26).
 
 ## API
 

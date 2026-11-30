@@ -253,6 +253,20 @@ class ApiTest(unittest.TestCase):
         status, data, _ = c.request("GET", "/static/../app.py")
         self.assertEqual(status, 404)
 
+    # TC25 — status нь текст биш бол 500 биш 400
+    def test_tc25_non_string_status(self):
+        worker = self.client("worker")
+        for bad in (["cleaning"], {"x": 1}, 5):
+            status, _, _ = worker.request("POST", "/api/orders/1/status", {"status": bad})
+            self.assertEqual(status, 400, bad)
+
+    # TC26 — ASCII бус CSRF token 500 биш 403
+    def test_tc26_non_ascii_csrf(self):
+        worker = self.client("worker")
+        worker.csrf = "é" * 10
+        status, _, _ = worker.request("POST", "/api/orders/1/status", {"status": "cleaning"})
+        self.assertEqual(status, 403)
+
 
 if __name__ == "__main__":
     unittest.main()

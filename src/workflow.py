@@ -44,7 +44,7 @@ class TransitionError(ValueError):
 
 def validate_transition(current, new, reason=""):
     """Ажилтны төлөвийн шилжилтийг шалгаж, цэвэрлэсэн шалтгааныг буцаана."""
-    if new not in STATUS_LABELS:
+    if not isinstance(new, str) or new not in STATUS_LABELS:
         raise TransitionError("Төлөв буруу байна.")
     if not isinstance(reason, str):
         raise TransitionError("Шалтгаан текст байх ёстой.")

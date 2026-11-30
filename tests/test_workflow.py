@@ -36,6 +36,12 @@ def test_unknown_status_rejected():
         validate_transition("cleaning", "lost")
 
 
+@pytest.mark.parametrize("new", [["cleaning"], {"s": 1}, 5, None])
+def test_non_string_status_rejected(new):
+    with pytest.raises(TransitionError):
+        validate_transition("received", new)
+
+
 def test_return_to_cleaning_requires_reason():
     with pytest.raises(TransitionError):
         validate_transition("quality_check", "cleaning", "   ")

@@ -192,7 +192,9 @@ class Handler(BaseHTTPRequestHandler):
                 session = None
         if not session:
             raise ApiError(401, "Нэвтрэх шаардлагатай.")
-        if require_csrf and not hmac.compare_digest(self.headers.get("X-CSRF-Token", ""), session["csrf"]):
+        # bytes-ээр харьцуулна: str хэлбэрээр ASCII бус тэмдэгт ирвэл compare_digest TypeError шиддэг.
+        sent = self.headers.get("X-CSRF-Token", "").encode("utf-8", "replace")
+        if require_csrf and not hmac.compare_digest(sent, session["csrf"].encode()):
             raise ApiError(403, "Хүсэлтийн баталгаажуулалт буруу.")
         user = db.execute("SELECT id, username, role FROM users WHERE id = ?", (session["user_id"],)).fetchone()
         if not user:
